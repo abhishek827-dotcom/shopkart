@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ShopKart - Flipkart Style Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: #f1f3f6;
+    }
+
+    /* TOP NAVBAR (Flipkart style) */
+    .navbar {
+      background-color: #2874f0;
+      color: #fff;
+      padding: 8px 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      cursor: pointer;
+    }
+
+    .logo span:nth-child(2) {
+      font-size: 11px;
+      font-weight: 400;
+      color: #ffe500;
+    }
+
+    .search-box {
+      flex: 1;
+      display: flex;
+      background: #fff;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box button {
+      border: none;
+      background: #fff;
+      width: 60px;
+      cursor: pointer;
+      font-size: 16px;
+      color: #2874f0;
+      border-left: 1px solid #eee;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .btn-login {
+      background: #fff;
+      color: #2874f0;
+      border: none;
+      padding: 6px 18px;
+      border-radius: 2px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-link {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-cart-count {
+      font-weight: 600;
+    }
+
+    /* CATEGORY BAR */
+    .category-bar {
+      background: #fff;
+      display: flex;
+      padding: 10px 40px;
+      gap: 25px;
+      font-size: 13px;
+      border-bottom: 1px solid #e0e0e0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .category-item {
+      cursor: pointer;
+      color: #212121;
+    }
+
+    .category-item:hover {
+      color: #2874f0;
+      font-weight: 500;
+    }
+
+    /* BANNER */
+    .banner {
+      margin: 10px 40px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: linear-gradient(90deg, #0f4acb, #42a5f5);
+      color: #fff;
+      padding: 30px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .banner-text h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .banner-text p {
+      font-size: 14px;
+      color: #e3f2fd;
+    }
+
+    .banner-cta {
+      padding: 10px 20px;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      background: #ffe500;
+      color: #212121;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* PRODUCTS SECTION */
+    .section {
+      margin: 10px 40px 20px;
+    }
+
+    .section-header {
+      background: #fff;
+      padding: 12px 16px;
+      font-weight: 600;
+      border-bottom: 1px solid #e0e0e0;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .product-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      background: #fff;
+      padding: 16px;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .product-card {
+      border: 1px solid #f0f0f0;
+      border-radius: 4px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .product-img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    .product-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #212121;
+      text-align: center;
+      min-height: 36px;
+    }
+
+    .product-rating {
+      font-size: 11px;
+      background: #388e3c;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: #212121;
+    }
+
+    .product-offer {
+      font-size: 11px;
+      color: #388e3c;
+      font-weight: 500;
+    }
+
+    .btn-add {
+      margin-top: 4px;
+      background: #ff9f00;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 2px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #212121;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 8px 12px;
+      }
+
+      .category-bar {
+        padding: 8px 12px;
+      }
+
+      .banner {
+        margin: 10px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .section {
+        margin: 10px 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <span>ShopKart</span>
+      <span>Explore • Best Deals</span>
+    </div>
+
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Search for products, brands and more">
+      <button id="searchBtn">🔍</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn-login">Login</button>
+      <div class="nav-link">Become a Seller</div>
+      <div class="nav-link" id="cartLink">
+        🛒 Cart
+        <span class="nav-cart-count" id="cartCount">(0)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORY BAR -->
+  <nav class="category-bar" id="categoryBar">
+    <!-- JS se categories yahan aayenge -->
+  </nav>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner-text">
+      <h2>Big Savings on Electronics</h2>
+      <p>Mobiles, Laptops, Headphones & more — grab the best deals today.</p>
+    </div>
+    <button class="banner-cta">View Offers</button>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section">
+    <div class="section-header" id="sectionTitle">
+      Best of Electronics
+    </div>
+    <div class="product-row" id="productRow">
+      <!-- Products js se inject honge -->
+    </div>
+  </section>
+
+  <script>
+    // ---- Dummy Data (Flipkart style) ----
+    const categories = [
+      "Mobiles",
+      "Fashion",
+      "Electronics",
+      "Home",
+      "Appliances",
+      "Beauty & Toys",
+      "Furniture",
+      "Grocery",
+    ];
+
+    const products = [
+      {
+        title: "REDMI 13C 5G (Starlight Black, 128 GB)",
+        price: "₹12,999",
+        rating: "4.3",
+        ratingCount: "12,345",
+        offer: "20% off",
+        category: "Mobiles",
+        img: "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/c/g/o/-original-imagxaqtzmqgtfen.jpeg?q=70"
+      },
+      {
+        title: "realme Narzo N55 (Prime Blue, 8GB RAM, 128GB)",
+        price: "₹10,499",
+        rating: "4.2",
+        ratingCount: "8,231",
+        offer: "18% off",
+        category: "Mobiles",
+        img: "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/4/0/u/-original-imagz4q5f3f98y7j.jpeg?q=70"
+      },
+      {
+        title: "boAt Rockerz 450 Bluetooth Headset",
+        price: "₹1,199",
+        rating: "4.1",
+        ratingCount: "2,05,876",
+        offer: "60% off",
+        category: "Electronics",
+        img: "https://rukminim2.flixcart.com/image/312/312/kqidx8w0/headphone/2/5/v/rockerz-450-boat-original-imag4gyhgzndt9yc.jpeg?q=70"
+      },
+      {
+        title: "HP 15s Intel Core i5 12th Gen 15.6\" Laptop",
+        price: "₹54,990",
+        rating: "4.3",
+        ratingCount: "3,543",
+        offer: "15% off",
+        category: "Electronics",
+        img: "https://rukminim2.flixcart.com/image/312/312/xif0q/computer/p/y/0/-original-imaghzahkkyqf3zb.jpeg?q=70"
+      },
+      {
+        title: "ASUS Vivobook 14 (Ryzen 5, 8GB, 512GB SSD)",
+        price: "₹42,990",
+        rating: "4.4",
+        ratingCount: "1,985",
+        offer: "22% off",
+        category: "Electronics",
+        img: "https://rukminim2.flixcart.com/image/312/312/xif0q/computer/k/8/y/-original-imaguyh7h9sxu0ye.jpeg?q=70"
+      },
+      {
+        title: "Wooden Study Table (Walnut Brown Finish)",
+        price: "₹3,499",
+        rating: "4.0",
+        ratingCount: "4,432",
+        offer: "35% off",
+        category: "Furniture",
+        img: "https://rukminim2.flixcart.com/image/312/312/kn97te80/computer-table/r/9/y/particle-board-study-table-1-pp-101-parin-walnut-brown-original-imagfzpq4jqn9zvq.jpeg?q=70"
+      },
+      {
+        title: "Nike Running Shoes For Men",
+        price: "₹2,199",
+        rating: "4.2",
+        ratingCount: "7,240",
+        offer: "45% off",
+        category: "Fashion",
+        img: "https://rukminim2.flixcart.com/image/312/312/xif0q/shoe/n/g/z/-original-imagkfcfukvxxmcz.jpeg?q=70"
+      },
+      {
+        title: "Non-stick Cookware Set (3 pcs)",
+        price: "₹1,299",
+        rating: "4.1",
+        ratingCount: "5,780",
+        offer: "40% off",
+        category: "Home",
+        img: "https://rukminim2.flixcart.com/image/312/312/kdga1zk0/cookware-set/k/8/9/ibc117-ibell-original-imafucfg7jt8sddz.jpeg?q=70"
+      }
+    ];
+
+    let filteredProducts = [...products];
+    let cartCount = 0;
+
+    const categoryBar = document.getElementById("categoryBar");
+    const productRow = document.getElementById("productRow");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const cartCountEl = document.getElementById("cartCount");
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+
+    // ---- Category render ----
+    function renderCategories() {
+      categoryBar.innerHTML = "";
+      const allItem = document.createElement("div");
+      allItem.className = "category-item";
+      allItem.textContent = "All";
+      allItem.onclick = () => filterByCategory("All");
+      categoryBar.appendChild(allItem);
+
+      categories.forEach((cat) => {
+        const div = document.createElement("div");
+        div.className = "category-item";
+        div.textContent = cat;
+        div.onclick = () => filterByCategory(cat);
+        categoryBar.appendChild(div);
+      });
+    }
+
+    // ---- Product render ----
+    function renderProducts() {
+      productRow.innerHTML = "";
+      if (filteredProducts.length === 0) {
+        productRow.innerHTML = "<p>No products found.</p>";
+        return;
+      }
+
+      filteredProducts.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        card.innerHTML = `
+          <img class="product-img" src="${p.img}" alt="${p.title}">
+          <div class="product-title">${p.title}</div>
+          <div class="product-rating">
+            ★ ${p.rating}
+            <span style="opacity:0.8; font-size:10px;">(${p.ratingCount})</span>
+          </div>
+          <div class="product-price">${p.price}</div>
+          <div class="product-offer">${p.offer}</div>
+          <button class="btn-add">ADD TO CART</button>
+        `;
+
+        const btn = card.querySelector(".btn-add");
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          addToCart(p);
+        });
+
+        productRow.appendChild(card);
+      });
+    }
+
+    function filterByCategory(cat) {
+      if (cat === "All") {
+        filteredProducts = [...products];
+        sectionTitle.textContent = "Best of All Categories";
+      } else {
+        filteredProducts = products.filter((p) => p.category === cat);
+        sectionTitle.textContent = `Best of ${cat}`;
+      }
+      renderProducts();
+    }
+
+    function addToCart(product) {
+      cartCount++;
+      cartCountEl.textContent = `(${cartCount})`;
+    }
+
+    // ---- Search ----
+    function applySearch() {
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        filteredProducts = [...products];
+      } else {
+        filteredProducts = products.filter((p) =>
+          p.title.toLowerCase().includes(query)
+        );
+      }
+      sectionTitle.textContent = query
+        ? `Search results for "${query}"`
+        : "Best of Electronics";
+      renderProducts();
+    }
+
+    searchBtn.addEventListener("click", applySearch);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") applySearch();
+    });
+
+    // ---- Init ----
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>
